@@ -76,6 +76,8 @@ A real CoMemor session on a tiny demo project (a Node shop calculator with a `Ty
 
 Dashboard screenshots (Overview, Memory records, Security, Proposal audit) are in [`sidequest/`](./sidequest). LinkedIn post: https://www.linkedin.com/feed/update/urn:li:activity:7538565330038726657/
 
+Demo film (26 s, 1920x1080, built with HyperFrames): [`video/comemor-demo.mp4`](./video/comemor-demo.mp4) - the error, the recorded fix, the exact-match recall and the Memory Console. Composition source, spec and review notes are in [`video/`](./video).
+
 ## Timeline
 
 - 15 Dec 2026: issue #54 filed and claimed, PR #55 opened, CLA signed, LinkedIn post published.

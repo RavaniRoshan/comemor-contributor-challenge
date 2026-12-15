@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #070d18;
+        --panel: #0b1220;
+        --line: #1e293b;
+        --ink: #e5e7eb;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --ok: #22c55e;
+        --bad: #ef4444;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: Inter, sans-serif;
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        padding: 96px 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 84px;
+        text-align: center;
+        font-size: 34px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.01em;
+      }
+
+      /* terminal */
+      .term {
+        width: 1420px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        overflow: hidden;
+      }
+      .term-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .term-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 28px;
+        color: var(--muted);
+      }
+      .term-body {
+        padding: 30px 34px 36px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 28px;
+        line-height: 1.62;
+      }
+      .tl {
+        white-space: pre;
+      }
+      .prompt {
+        color: var(--ok);
+      }
+      .err {
+        color: var(--bad);
+      }
+      .dim {
+        color: var(--muted);
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .acc {
+        color: var(--accent);
+      }
+
+      /* patch card */
+      .patch {
+        width: 1420px;
+        margin-top: 28px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px 34px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 28px;
+        line-height: 1.6;
+      }
+      .pl {
+        white-space: pre;
+      }
+      .minus {
+        color: var(--bad);
+      }
+      .plus {
+        color: var(--ok);
+      }
+
+      /* exact match */
+      .match {
+        width: 1200px;
+        margin-top: 34px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--ok);
+        border-radius: 14px;
+        padding: 40px 48px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      .match-head {
+        font-size: 44px;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .match-head span {
+        color: var(--ok);
+      }
+      .fp-wrap {
+        margin-top: 22px;
+        position: relative;
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 30px;
+        color: var(--ink);
+      }
+      .fp-underline {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 4px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+      .match-sub {
+        margin-top: 26px;
+        font-size: 30px;
+        color: var(--muted);
+      }
+      .match-sub b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* dashboard shot */
+      .shot {
+        width: 1400px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      /* end card */
+      .end {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 34px;
+      }
+      .mark {
+        width: 460px;
+      }
+      .cmd {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 58px;
+        color: var(--ink);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 36px;
+      }
+      .cmd span {
+        color: var(--accent);
+      }
+      .tag {
+        font-size: 40px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .url {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 28px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="26"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- S1: the error -->
+      <section id="s1" class="clip scene" data-start="0" data-duration="4.6" data-track-index="0">
+        <div class="stage">
+          <div class="term" id="s1-term">
+            <div class="term-bar"><span class="term-title">node calc.js</span></div>
+            <div class="term-body">
+              <div class="tl" id="s1-l1"><span class="prompt">$</span> node calc.js</div>
+              <div class="tl dim" id="s1-l2">/home/shiva/comemor-demo/calc.js:11</div>
+              <div class="tl" id="s1-l3">  return subtotal + cart.shipping.fee;</div>
+              <div class="tl dim" id="s1-l4">                                  ^</div>
+              <div class="tl err" id="s1-l5">
+                TypeError: Cannot read properties of undefined (reading 'fee')
+              </div>
+              <div class="tl dim" id="s1-l6">
+                &nbsp;&nbsp;&nbsp;&nbsp;at totalPrice (/home/shiva/comemor-demo/calc.js:11:35)
+              </div>
+            </div>
+          </div>
+          <div class="cap" id="s1-cap">Same error. Third session in a row.</div>
+        </div>
+      </section>
+
+      <!-- S2: record the fix -->
+      <section id="s2" class="clip scene" data-start="4.6" data-duration="5.4" data-track-index="0">
+        <div class="stage">
+          <div class="term" id="s2-term">
+            <div class="term-bar"><span class="term-title">agent session</span></div>
+            <div class="term-body">
+              <div class="tl" id="s2-l1"><span class="acc">find_fix</span> command="node calc.js"</div>
+              <div class="tl dim" id="s2-l2">{ "matches": [], "retrievalCount": 0 }</div>
+            </div>
+          </div>
+          <div class="patch" id="s2-patch">
+            <div class="pl minus" id="s2-p1">- return subtotal + cart.shipping.fee;</div>
+            <div class="pl plus" id="s2-p2">
+              + const shippingFee = cart.shipping?.fee ?? 0;
+            </div>
+            <div class="pl plus" id="s2-p3">+ return subtotal + shippingFee;</div>
+          </div>
+          <div class="term" id="s2-rec" style="margin-top: 28px">
+            <div class="term-body" style="padding: 22px 34px">
+              <div class="tl ok" id="s2-l3">
+                record_failure -&gt; rec_6c2c14839ac2
+              </div>
+            </div>
+          </div>
+          <div class="cap" id="s2-cap">Fix it once. Record what worked.</div>
+        </div>
+      </section>
+
+      <!-- S3: it comes back -->
+      <section id="s3" class="clip scene" data-start="10" data-duration="6" data-track-index="0">
+        <div class="stage">
+          <div class="term" id="s3-term">
+            <div class="term-bar"><span class="term-title">next session</span></div>
+            <div class="term-body">
+              <div class="tl err" id="s3-l1">
+                TypeError: Cannot read properties of undefined (reading 'fee')
+              </div>
+              <div class="tl" id="s3-l2"><span class="acc">find_fix</span> command="node calc.js"</div>
+            </div>
+          </div>
+          <div class="match" id="s3-match">
+            <div class="match-head" id="s3-mh">It <span>remembers</span>.</div>
+            <div class="fp-wrap" id="s3-fp">
+              sha256:6451cfbc9cee...f328d
+              <div class="fp-underline" id="s3-underline"></div>
+            </div>
+            <div class="match-sub" id="s3-sub">
+              matchType <b>exact</b> &middot; similarity <b>1.00</b> &middot; no embeddings
+            </div>
+          </div>
+          <div class="cap" id="s3-cap">It comes back. Memory hands it back.</div>
+        </div>
+      </section>
+
+      <!-- S4: the console -->
+      <section id="s4" class="clip scene" data-start="16" data-duration="5.4" data-track-index="0">
+        <div class="stage">
+          <img class="shot" id="s4-shot" src="assets/memory-records.jpeg" alt="Memory Console records" />
+          <div class="cap" id="s4-cap">Verified, quarantined, audited - honestly.</div>
+        </div>
+      </section>
+
+      <!-- S5: end card -->
+      <section id="s5" class="clip scene" data-start="21.4" data-duration="4.6" data-track-index="0">
+        <div class="stage">
+          <div class="end">
+            <img class="mark" id="s5-mark" src="assets/logo-dark.png" alt="CoMemor" />
+            <div class="cmd" id="s5-cmd"><span>npx</span> comemor</div>
+            <div class="tag" id="s5-tag">Fail once. Fix once. Remember forever.</div>
+            <div class="url" id="s5-url">github.com/CoMemor/CoMemor</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // S1 - the error lands line by line
+      ['#s1-l1', '#s1-l2', '#s1-l3', '#s1-l4', '#s1-l5', '#s1-l6'].forEach((sel, i) => {
+        tl.fromTo(
+          sel,
+          { x: -10, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' },
+          0.5 + i * 0.28,
+        );
+      });
+      tl.fromTo(
+        '#s1-cap',
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
+        2.2,
+      );
+
+      // S2 - nothing known, fix recorded
+      tl.fromTo(
+        '#s2-term',
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: 'power4.out' },
+        4.75,
+      );
+      tl.fromTo('#s2-l1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.95);
+      tl.fromTo('#s2-l2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 5.45);
+      tl.fromTo(
+        '#s2-patch',
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: 'power4.out' },
+        6.2,
+      );
+      tl.fromTo('#s2-p1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.5);
+      tl.fromTo('#s2-p2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.85);
+      tl.fromTo('#s2-p3', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 7.15);
+      tl.fromTo(
+        '#s2-rec',
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
+        7.7,
+      );
+      tl.fromTo(
+        '#s2-cap',
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
+        8.1,
+      );
+
+      // S3 - exact match
+      tl.fromTo(
+        '#s3-term',
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: 'power4.out' },
+        10.1,
+      );
+      tl.fromTo('#s3-l1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 10.3);
+      tl.fromTo('#s3-l2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 10.8);
+      tl.fromTo(
+        '#s3-match',
+        { y: 30, opacity: 0, scale: 0.97 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'power4.out' },
+        11.5,
+      );
+      tl.fromTo(
+        '#s3-underline',
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.45, ease: 'power2.inOut' },
+        12.2,
+      );
+      tl.fromTo(
+        '#s3-sub',
+        { opacity: 0 },
+        { opacity: 1, duration: 0.35, ease: 'power2.out' },
+        12.8,
+      );
+      tl.fromTo(
+        '#s3-cap',
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
+        13.6,
+      );
+
+      // S4 - the console
+      tl.fromTo(
+        '#s4-shot',
+        { scale: 1.06, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 1.1, ease: 'power2.out' },
+        16.1,
+      );
+      tl.fromTo(
+        '#s4-cap',
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
+        18.4,
+      );
+
+      // S5 - end card
+      tl.fromTo(
+        '#s5-mark',
+        { scale: 0.92, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.5, ease: 'power4.out' },
+        21.5,
+      );
+      tl.fromTo(
+        '#s5-cmd',
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
+        22.3,
+      );
+      tl.fromTo(
+        '#s5-tag',
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
+        23.1,
+      );
+      tl.fromTo(
+        '#s5-url',
+        { opacity: 0 },
+        { opacity: 1, duration: 0.35, ease: 'power2.out' },
+        23.8,
+      );
+
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
