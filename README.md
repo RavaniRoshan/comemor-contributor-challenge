@@ -65,6 +65,17 @@ LinkedIn post:  https://www.linkedin.com/feed/update/urn:li:activity:75385527978
 
 The LinkedIn post tags the CoMemor page and carries `#comemor #comemorcontributor #opensource #mcp`.
 
+## Side quest - Build & Showcase
+
+A real CoMemor session on a tiny demo project (a Node shop calculator with a `TypeError: Cannot read properties of undefined (reading 'fee')`):
+
+- Recorded the real failure, fixed it, recorded the fix, and reported the verification outcome (Wilson lower bound 20.6%, not a fake 100%).
+- Reintroduced the bug byte-for-byte: `find_fix` returned the stored fix with an exact SHA-256 fingerprint match.
+- Recorded a prompt-injection-looking fix: quarantined instead of handed back.
+- Proposed `npm install` through `verify_fix`: queued in the proposal audit with the lifecycle-script reason; `rm -rf` was denied outright.
+
+Dashboard screenshots (Overview, Memory records, Security, Proposal audit) are in [`sidequest/`](./sidequest). LinkedIn post: https://www.linkedin.com/feed/update/urn:li:activity:7538565330038726657/
+
 ## Timeline
 
 - 15 Dec 2026: issue #54 filed and claimed, PR #55 opened, CLA signed, LinkedIn post published.
