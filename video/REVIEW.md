@@ -1,6 +1,11 @@
 # REVIEW - CoMemor demo film
 
-## v5 (final)
+## v6 (final)
+
+- Applied the Astra carrier principle: one continuous "memory spine" (an accent line with a node per scene) persists across every cut, plus the Fable bookend (the spine opens at the first memory and closes under the end card).
+- `npx hyperframes check`: 0 errors.
+
+## v5
 
 - Music replaced after feedback that the first bed read as horror: new bed is "Hopeful" (FreePD, CC0), attenuated to 0.6. Measured on the render: -17.0 LUFS integrated, -19.2 dB mean, -4.4 dB peak, no clipping.
 - Reference work deepened: watched the Astra-made 40 s telecom CM (@shota7180, continuous take with a golden-thread carrier) and the official Fable 5.2 launch film frame by frame; the written recipe is in `REFERENCES.md` and `REVERSE-ENGINEERING.md`.

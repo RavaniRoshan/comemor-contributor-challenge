@@ -50,6 +50,7 @@ I can't play video like a person. What I can do - and did - is cut the file into
 - **The recurring motif:** one underlined phrase per caption in the brand accent - my film's version of the horizon line.
 - **Texture:** a deterministic SVG film-grain layer at 7% over the whole frame.
 - **Rhythm:** the payoff is now two beats (2.8 s + 2.2 s) instead of one 5 s hold; average shot is ~3.6 s. A UI demo can't cut at 1.1 s and stay legible - the reference's number is the ceiling, not the target.
+- **The carrier (v6):** one continuous accent spine with a node per scene, persisting across every cut - the golden-thread principle at UI-demo scale.
 - **Already present:** the mark books the reveal and the end card.
 
 ## What does not transfer

@@ -48,6 +48,29 @@
         align-items: center;
         justify-content: center;
       }
+      /* the carrier: one continuous memory spine across every cut */
+      .spine-wrap {
+        position: absolute;
+        inset: 0;
+      }
+      .spine {
+        position: absolute;
+        left: 92px;
+        top: 140px;
+        width: 2px;
+        height: 800px;
+        background: linear-gradient(to bottom, rgba(59, 130, 246, 0.15), var(--accent));
+        transform-origin: top center;
+      }
+      .node {
+        position: absolute;
+        left: 88px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+      }
       /* film grain: one deterministic texture over the whole frame */
       .grain {
         position: absolute;
@@ -355,6 +378,18 @@
       <div id="world" class="clip" data-start="0" data-duration="32" data-track-index="0">
         <div class="world" id="world-grid"></div>
       </div>
+      <div id="spine" class="clip" data-start="0" data-duration="32" data-track-index="4" data-layout-ignore>
+        <div class="spine-wrap">
+          <div class="spine" id="spine-line"></div>
+          <div class="node" id="node-1" style="top: 140px"></div>
+          <div class="node" id="node-2" style="top: 230px"></div>
+          <div class="node" id="node-3" style="top: 315px"></div>
+          <div class="node" id="node-4" style="top: 440px"></div>
+          <div class="node" id="node-5" style="top: 580px"></div>
+          <div class="node" id="node-6" style="top: 706px"></div>
+          <div class="node" id="node-7" style="top: 829px"></div>
+        </div>
+      </div>
       <div id="grain" class="clip" data-start="0" data-duration="32" data-track-index="3" data-layout-ignore>
         <div class="grain"></div>
       </div>
@@ -508,6 +543,18 @@
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
+
+      // the carrier: grows through the whole film, a node per memory event
+      tl.fromTo('#spine-line', { scaleY: 0 }, { scaleY: 1, duration: 31, ease: 'none' }, 0);
+      [1, 2, 3, 4, 5, 6, 7].forEach((n, i) => {
+        const at = [0, 3.6, 7, 12, 17.6, 22.6, 27.6][i];
+        tl.fromTo(
+          `#node-${n}`,
+          { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' },
+          at + 0.1,
+        );
+      });
 
       // S1 - the same error, three sessions
       tl.fromTo('#s1-l2', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 0.6);
