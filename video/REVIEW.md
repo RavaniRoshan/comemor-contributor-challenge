@@ -1,6 +1,11 @@
 # REVIEW - CoMemor demo film
 
-## v4 (final)
+## v5 (final)
+
+- Music replaced after feedback that the first bed read as horror: new bed is "Hopeful" (FreePD, CC0), attenuated to 0.6. Measured on the render: -17.0 LUFS integrated, -19.2 dB mean, -4.4 dB peak, no clipping.
+- Reference work deepened: watched the Astra-made 40 s telecom CM (@shota7180, continuous take with a golden-thread carrier) and the official Fable 5.2 launch film frame by frame; the written recipe is in `REFERENCES.md` and `REVERSE-ENGINEERING.md`.
+
+## v4
 
 - Reverse-engineered the official Claude Fable 5.2 launch film frame by frame (see `REVERSE-ENGINEERING.md`) and applied: a recurring underlined motif in every caption, a 7% deterministic film-grain layer, and a two-beat payoff (2.8 s + 2.2 s) for a faster edit rhythm.
 - `npx hyperframes check`: 0 errors; MP4 probed at 32.0 s, 1920x1080, 30 fps, AAC audio at -16.6 dB mean / -1.7 dB peak.

@@ -2,6 +2,9 @@
 
 ## What I actually watched
 
+- **Watched, sampled frame by frame:** "Fictional telecom CM: four seasons on a golden thread" by @shota7180 - an Astra 6.3-made 40 s brand film, downloaded as an MP4 from the GoEnhanceAI Astra gallery (`clips/shota7180-943453.mp4`). 1280x720, 24 fps, 40.0 s. Scene detection found **zero hard cuts**: it is one continuous take. Frames at 0/5/10/15/20/25/30/35 s show a single golden thread leading through a cherry tree, a pink bud, a breaching whale, an autumn leaf, a snowy village and a future city. The thread is the carrier; each world is entered through it instead of through a cut.
+
+
 - **Watched, frame by frame:** "Introducing Claude Fable 5.2" - Anthropic's official launch film (YouTube `6a1QSJlsYpU`). Downloaded with yt-dlp: 18.548 s, 1280x720, 25 fps, AV1/Opus, 953 KB. I extracted one frame per shot plus frames inside the opening take, and read them as images.
 - **Not watched:** "Introducing GPT-6.3 Astra" (129 s) and "GPT-6.3 Astra made this entire video" (76 s). YouTube returned HTTP 403 to yt-dlp for both from this machine, so I have no frames from them. Their making-of is documented from the written breakdown in `REFERENCES.md`.
 
@@ -34,6 +37,13 @@ I can't play video like a person. What I can do - and did - is cut the file into
 4. **Analog texture + one technical overlay** carries the "intelligence" idea without showing the product.
 5. **The title appears only at the end**, twice: the model name, then the company mark.
 6. **The rhythm is in the edit**, not in camera shake - each image is slow, the cuts are quick.
+
+## Astra-made film - the recipe that matters
+
+1. **A carrier, not a cut.** One visible line (the golden thread) is present in every world, so the 40 s film never cuts yet never feels static.
+2. **Worlds change around the carrier**, not the camera: seasons and scales swap while the thread keeps its identity.
+3. **No text at all in the body**; the brand arrives at the end.
+4. **The motif is the story**: the thread is both the transition and the subject (connection, the telecom's own metaphor).
 
 ## What I took into CoMemor v4
 
