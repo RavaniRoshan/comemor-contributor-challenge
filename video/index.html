@@ -14,6 +14,7 @@
         --accent: #3b82f6;
         --ok: #22c55e;
         --bad: #ef4444;
+        --warn: #f59e0b;
       }
       * {
         margin: 0;
@@ -47,6 +48,21 @@
         align-items: center;
         justify-content: center;
       }
+      /* the world: a fine technical grid, never particles or glow */
+      .world {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+      .world::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 42%, transparent 0%, rgba(7, 13, 24, 0.55) 62%, var(--ground) 100%);
+      }
       .cap {
         position: absolute;
         left: 0;
@@ -65,12 +81,13 @@
         background: var(--panel);
         border: 1px solid var(--line);
         border-radius: 14px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
         overflow: hidden;
       }
       .term-bar {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 14px;
         padding: 16px 22px;
         border-bottom: 1px solid var(--line);
@@ -88,6 +105,16 @@
       }
       .tl {
         white-space: pre;
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .tl > span:first-child {
+        white-space: pre;
+      }
+      .session {
+        color: var(--bad);
+        flex: none;
       }
       .prompt {
         color: var(--ok);
@@ -108,7 +135,7 @@
       /* patch card */
       .patch {
         width: 1420px;
-        margin-top: 28px;
+        margin-top: 24px;
         background: var(--panel);
         border: 1px solid var(--line);
         border-radius: 14px;
@@ -126,20 +153,31 @@
       .plus {
         color: var(--ok);
       }
+      .rec {
+        width: 1420px;
+        margin-top: 24px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 34px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 28px;
+        color: var(--ok);
+      }
 
       /* exact match */
       .match {
-        width: 1200px;
-        margin-top: 34px;
+        width: 1240px;
+        margin-top: 30px;
         background: var(--panel);
         border: 1px solid var(--line);
         border-left: 6px solid var(--ok);
         border-radius: 14px;
         padding: 40px 48px;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
       }
       .match-head {
-        font-size: 44px;
+        font-size: 52px;
         font-weight: 800;
         letter-spacing: -0.01em;
       }
@@ -173,23 +211,33 @@
         font-weight: 600;
       }
 
-      /* dashboard shot */
-      .shot {
-        width: 1400px;
-        border-radius: 12px;
-        border: 1px solid var(--line);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-      }
-
-      /* end card */
-      .end {
+      /* reveal + end card */
+      .center-col {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 34px;
       }
       .mark {
         width: 460px;
+      }
+      .reveal-rule {
+        height: 3px;
+        width: 640px;
+        margin: 34px 0 26px;
+        background: var(--accent);
+        transform-origin: center center;
+      }
+      .subhead {
+        font-size: 40px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .mono-line {
+        margin-top: 20px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 30px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
       }
       .cmd {
         font-family: 'JetBrains Mono', monospace;
@@ -213,6 +261,70 @@
         font-size: 28px;
         color: var(--muted);
       }
+
+      /* govern layout */
+      .govern {
+        display: flex;
+        align-items: center;
+        gap: 56px;
+        width: 100%;
+        justify-content: center;
+      }
+      .shot-side {
+        width: 1120px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      }
+      .stats {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        width: 480px;
+      }
+      .stat {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px 30px;
+      }
+      .stat b {
+        display: block;
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .stat small {
+        display: block;
+        margin-top: 10px;
+        font-size: 28px;
+        color: var(--muted);
+      }
+      .stat.red b {
+        color: var(--bad);
+      }
+      .stat.amber b {
+        color: var(--warn);
+      }
+      .stat.green b {
+        color: var(--ok);
+      }
+
+      /* payoff screenshot */
+      .shot-big {
+        width: 1500px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      }
+
+      /* end card */
+      .end {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 34px;
+      }
     </style>
   </head>
   <body>
@@ -220,229 +332,203 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="26"
+      data-duration="32"
       data-width="1920"
       data-height="1080"
     >
-      <!-- S1: the error -->
-      <section id="s1" class="clip scene" data-start="0" data-duration="4.6" data-track-index="0">
-        <div class="stage">
-          <div class="term" id="s1-term">
+      <!-- the world -->
+      <div id="world" class="clip" data-start="0" data-duration="32" data-track-index="0">
+        <div class="world" id="world-grid"></div>
+      </div>
+
+      <!-- S1: the error repeats -->
+      <section id="s1" class="clip scene" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="stage" id="s1-stage">
+          <div class="term">
             <div class="term-bar"><span class="term-title">node calc.js</span></div>
             <div class="term-body">
-              <div class="tl" id="s1-l1"><span class="prompt">$</span> node calc.js</div>
-              <div class="tl dim" id="s1-l2">/home/shiva/comemor-demo/calc.js:11</div>
-              <div class="tl" id="s1-l3">  return subtotal + cart.shipping.fee;</div>
-              <div class="tl dim" id="s1-l4">                                  ^</div>
-              <div class="tl err" id="s1-l5">
-                TypeError: Cannot read properties of undefined (reading 'fee')
+              <div class="tl" id="s1-l0"><span><span class="prompt">$</span> node calc.js</span></div>
+              <div class="tl err" id="s1-l1">
+                <span>TypeError: Cannot read properties of undefined (reading 'fee')</span
+                ><span class="session">session 1</span>
               </div>
-              <div class="tl dim" id="s1-l6">
-                &nbsp;&nbsp;&nbsp;&nbsp;at totalPrice (/home/shiva/comemor-demo/calc.js:11:35)
+              <div class="tl err" id="s1-l2">
+                <span>TypeError: Cannot read properties of undefined (reading 'fee')</span
+                ><span class="session">session 2</span>
+              </div>
+              <div class="tl err" id="s1-l3">
+                <span>TypeError: Cannot read properties of undefined (reading 'fee')</span
+                ><span class="session">session 3</span>
               </div>
             </div>
           </div>
-          <div class="cap" id="s1-cap">Same error. Third session in a row.</div>
+          <div class="cap" id="s1-cap">Same error. Third session.</div>
         </div>
       </section>
 
-      <!-- S2: record the fix -->
-      <section id="s2" class="clip scene" data-start="4.6" data-duration="5.4" data-track-index="0">
-        <div class="stage">
-          <div class="term" id="s2-term">
+      <!-- S2: reveal -->
+      <section id="s2" class="clip scene" data-start="3.6" data-duration="3.4" data-track-index="1">
+        <div class="stage" id="s2-stage">
+          <div class="center-col">
+            <img class="mark" id="s2-mark" src="assets/logo-dark.png" alt="CoMemor" />
+            <div class="reveal-rule" id="s2-rule"></div>
+            <div class="subhead" id="s2-sub">Engineering memory for AI coding agents</div>
+            <div class="mono-line" id="s2-mono">local-first &middot; deterministic &middot; zero telemetry</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3: record the fix -->
+      <section id="s3" class="clip scene" data-start="7" data-duration="5" data-track-index="1">
+        <div class="stage" id="s3-stage">
+          <div class="term">
             <div class="term-bar"><span class="term-title">agent session</span></div>
             <div class="term-body">
-              <div class="tl" id="s2-l1"><span class="acc">find_fix</span> command="node calc.js"</div>
-              <div class="tl dim" id="s2-l2">{ "matches": [], "retrievalCount": 0 }</div>
-            </div>
-          </div>
-          <div class="patch" id="s2-patch">
-            <div class="pl minus" id="s2-p1">- return subtotal + cart.shipping.fee;</div>
-            <div class="pl plus" id="s2-p2">
-              + const shippingFee = cart.shipping?.fee ?? 0;
-            </div>
-            <div class="pl plus" id="s2-p3">+ return subtotal + shippingFee;</div>
-          </div>
-          <div class="term" id="s2-rec" style="margin-top: 28px">
-            <div class="term-body" style="padding: 22px 34px">
-              <div class="tl ok" id="s2-l3">
-                record_failure -&gt; rec_6c2c14839ac2
+              <div class="tl" id="s3-l1">
+                <span><span class="acc">find_fix</span> command="node calc.js"</span>
+              </div>
+              <div class="tl dim" id="s3-l2">
+                <span>{ "matches": [], "retrievalCount": 0 }</span>
               </div>
             </div>
           </div>
-          <div class="cap" id="s2-cap">Fix it once. Record what worked.</div>
+          <div class="patch">
+            <div class="pl minus" id="s3-p1">- return subtotal + cart.shipping.fee;</div>
+            <div class="pl plus" id="s3-p2">
+              + const shippingFee = cart.shipping?.fee ?? 0;
+            </div>
+            <div class="pl plus" id="s3-p3">+ return subtotal + shippingFee;</div>
+          </div>
+          <div class="rec" id="s3-rec">record_failure -&gt; rec_6c2c14839ac2</div>
+          <div class="cap" id="s3-cap">Fix once. Record what worked.</div>
         </div>
       </section>
 
-      <!-- S3: it comes back -->
-      <section id="s3" class="clip scene" data-start="10" data-duration="6" data-track-index="0">
-        <div class="stage">
-          <div class="term" id="s3-term">
+      <!-- S4: it comes back -->
+      <section id="s4" class="clip scene" data-start="12" data-duration="5.6" data-track-index="1">
+        <div class="stage" id="s4-stage">
+          <div class="term">
             <div class="term-bar"><span class="term-title">next session</span></div>
             <div class="term-body">
-              <div class="tl err" id="s3-l1">
-                TypeError: Cannot read properties of undefined (reading 'fee')
+              <div class="tl err" id="s4-l1">
+                <span>TypeError: Cannot read properties of undefined (reading 'fee')</span>
               </div>
-              <div class="tl" id="s3-l2"><span class="acc">find_fix</span> command="node calc.js"</div>
+              <div class="tl" id="s4-l2">
+                <span><span class="acc">find_fix</span> command="node calc.js"</span>
+              </div>
             </div>
           </div>
-          <div class="match" id="s3-match">
-            <div class="match-head" id="s3-mh">It <span>remembers</span>.</div>
-            <div class="fp-wrap" id="s3-fp">
+          <div class="match" id="s4-match">
+            <div class="match-head" id="s4-mh">It <span>remembers</span>.</div>
+            <div class="fp-wrap" id="s4-fp">
               sha256:6451cfbc9cee...f328d
-              <div class="fp-underline" id="s3-underline"></div>
+              <div class="fp-underline" id="s4-underline"></div>
             </div>
-            <div class="match-sub" id="s3-sub">
+            <div class="match-sub" id="s4-sub">
               matchType <b>exact</b> &middot; similarity <b>1.00</b> &middot; no embeddings
             </div>
           </div>
-          <div class="cap" id="s3-cap">It comes back. Memory hands it back.</div>
+          <div class="cap" id="s4-cap">Same error. The fix comes back.</div>
         </div>
       </section>
 
-      <!-- S4: the console -->
-      <section id="s4" class="clip scene" data-start="16" data-duration="5.4" data-track-index="0">
-        <div class="stage">
-          <img class="shot" id="s4-shot" src="assets/memory-records.jpeg" alt="Memory Console records" />
-          <div class="cap" id="s4-cap">Verified, quarantined, audited - honestly.</div>
+      <!-- S5: governance -->
+      <section id="s5" class="clip scene" data-start="17.6" data-duration="5" data-track-index="1">
+        <div class="stage" id="s5-stage">
+          <div class="govern">
+            <img class="shot-side" id="s5-shot" src="assets/security.jpeg" alt="Memory Console security screen" />
+            <div class="stats">
+              <div class="stat red" id="s5-st1"><b>1</b><small>record quarantined, withheld from retrieval</small></div>
+              <div class="stat amber" id="s5-st2"><b>1</b><small>proposal queued for human review</small></div>
+              <div class="stat green" id="s5-st3"><b>0</b><small>commands executed by CoMemor</small></div>
+            </div>
+          </div>
+          <div class="cap" id="s5-cap">Quarantined, audited, never executed.</div>
         </div>
       </section>
 
-      <!-- S5: end card -->
-      <section id="s5" class="clip scene" data-start="21.4" data-duration="4.6" data-track-index="0">
-        <div class="stage">
+      <!-- S6: payoff -->
+      <section id="s6" class="clip scene" data-start="22.6" data-duration="5" data-track-index="1">
+        <div class="stage" id="s6-stage">
+          <img class="shot-big" id="s6-shot" src="assets/overview.jpeg" alt="Memory Console overview" />
+          <div class="cap" id="s6-cap">The repo's memory, inspectable.</div>
+        </div>
+      </section>
+
+      <!-- S7: end card -->
+      <section id="s7" class="clip scene" data-start="27.6" data-duration="4.4" data-track-index="1">
+        <div class="stage" id="s7-stage">
           <div class="end">
-            <img class="mark" id="s5-mark" src="assets/logo-dark.png" alt="CoMemor" />
-            <div class="cmd" id="s5-cmd"><span>npx</span> comemor</div>
-            <div class="tag" id="s5-tag">Fail once. Fix once. Remember forever.</div>
-            <div class="url" id="s5-url">github.com/CoMemor/CoMemor</div>
+            <img class="mark" id="s7-mark" src="assets/logo-dark.png" alt="CoMemor" style="width: 420px" />
+            <div class="cmd" id="s7-cmd"><span>npx</span> comemor</div>
+            <div class="tag" id="s7-tag">Fail once. Fix once. Remember forever.</div>
+            <div class="url" id="s7-url">github.com/CoMemor/CoMemor</div>
           </div>
         </div>
       </section>
+
+      <audio
+        id="music"
+        src="assets/music-bed.mp3"
+        data-start="0"
+        data-duration="32"
+        data-volume="2"
+      ></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
 
-      // S1 - the error lands line by line
-      ['#s1-l1', '#s1-l2', '#s1-l3', '#s1-l4', '#s1-l5', '#s1-l6'].forEach((sel, i) => {
-        tl.fromTo(
-          sel,
-          { x: -10, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' },
-          0.5 + i * 0.28,
-        );
-      });
-      tl.fromTo(
-        '#s1-cap',
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
-        2.2,
-      );
+      // S1 - the same error, three sessions
+      tl.fromTo('#s1-l0', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
+      tl.fromTo('#s1-l1', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 0.2);
+      tl.fromTo('#s1-l2', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 0.7);
+      tl.fromTo('#s1-l3', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 1.2);
+      tl.fromTo('#s1-cap', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 1.6);
 
-      // S2 - nothing known, fix recorded
-      tl.fromTo(
-        '#s2-term',
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: 'power4.out' },
-        4.75,
-      );
-      tl.fromTo('#s2-l1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.95);
-      tl.fromTo('#s2-l2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 5.45);
-      tl.fromTo(
-        '#s2-patch',
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: 'power4.out' },
-        6.2,
-      );
-      tl.fromTo('#s2-p1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.5);
-      tl.fromTo('#s2-p2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.85);
-      tl.fromTo('#s2-p3', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 7.15);
-      tl.fromTo(
-        '#s2-rec',
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
-        7.7,
-      );
-      tl.fromTo(
-        '#s2-cap',
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
-        8.1,
-      );
+      // S2 - reveal
+      tl.fromTo('#s2-stage', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 3.6);
+      tl.fromTo('#s2-mark', { scale: 0.93, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'power4.out' }, 3.75);
+      tl.fromTo('#s2-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power2.inOut' }, 4.3);
+      tl.fromTo('#s2-sub', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 4.55);
+      tl.fromTo('#s2-mono', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 4.95);
 
-      // S3 - exact match
-      tl.fromTo(
-        '#s3-term',
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: 'power4.out' },
-        10.1,
-      );
-      tl.fromTo('#s3-l1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 10.3);
-      tl.fromTo('#s3-l2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 10.8);
-      tl.fromTo(
-        '#s3-match',
-        { y: 30, opacity: 0, scale: 0.97 },
-        { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'power4.out' },
-        11.5,
-      );
-      tl.fromTo(
-        '#s3-underline',
-        { scaleX: 0 },
-        { scaleX: 1, duration: 0.45, ease: 'power2.inOut' },
-        12.2,
-      );
-      tl.fromTo(
-        '#s3-sub',
-        { opacity: 0 },
-        { opacity: 1, duration: 0.35, ease: 'power2.out' },
-        12.8,
-      );
-      tl.fromTo(
-        '#s3-cap',
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
-        13.6,
-      );
+      // S3 - record the fix
+      tl.fromTo('#s3-stage', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power4.out' }, 7);
+      tl.fromTo('#s3-l1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 7.15);
+      tl.fromTo('#s3-l2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 7.55);
+      tl.fromTo('#s3-p1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 8.2);
+      tl.fromTo('#s3-p2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 8.55);
+      tl.fromTo('#s3-p3', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 8.85);
+      tl.fromTo('#s3-rec', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power4.out' }, 9.5);
+      tl.fromTo('#s3-cap', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 9.7);
 
-      // S4 - the console
-      tl.fromTo(
-        '#s4-shot',
-        { scale: 1.06, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.1, ease: 'power2.out' },
-        16.1,
-      );
-      tl.fromTo(
-        '#s4-cap',
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
-        18.4,
-      );
+      // S4 - exact match
+      tl.fromTo('#s4-stage', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power4.out' }, 12);
+      tl.fromTo('#s4-l1', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 12.15);
+      tl.fromTo('#s4-l2', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 12.6);
+      tl.fromTo('#s4-match', { y: 30, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'power4.out' }, 13.3);
+      tl.fromTo('#s4-underline', { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power2.inOut' }, 14.05);
+      tl.fromTo('#s4-sub', { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 14.6);
+      tl.fromTo('#s4-cap', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 15.1);
 
-      // S5 - end card
-      tl.fromTo(
-        '#s5-mark',
-        { scale: 0.92, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.5, ease: 'power4.out' },
-        21.5,
-      );
-      tl.fromTo(
-        '#s5-cmd',
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
-        22.3,
-      );
-      tl.fromTo(
-        '#s5-tag',
-        { y: 16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' },
-        23.1,
-      );
-      tl.fromTo(
-        '#s5-url',
-        { opacity: 0 },
-        { opacity: 1, duration: 0.35, ease: 'power2.out' },
-        23.8,
-      );
+      // S5 - governance
+      tl.fromTo('#s5-stage', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power4.out' }, 17.6);
+      tl.fromTo('#s5-shot', { scale: 1.04, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out' }, 17.75);
+      tl.fromTo('#s5-st1', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power4.out' }, 18.4);
+      tl.fromTo('#s5-st2', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power4.out' }, 18.8);
+      tl.fromTo('#s5-st3', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power4.out' }, 19.2);
+      tl.fromTo('#s5-cap', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 20);
+
+      // S6 - payoff
+      tl.fromTo('#s6-stage', { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 22.6);
+      tl.fromTo('#s6-shot', { scale: 1.05, opacity: 0 }, { scale: 1, opacity: 1, duration: 3.4, ease: 'power2.out' }, 22.7);
+      tl.fromTo('#s6-cap', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 24.9);
+
+      // S7 - end card
+      tl.fromTo('#s7-mark', { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'power4.out' }, 27.8);
+      tl.fromTo('#s7-cmd', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 28.6);
+      tl.fromTo('#s7-tag', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 29.4);
+      tl.fromTo('#s7-url', { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 29.8);
 
       window.__timelines['main'] = tl;
       tl.seek(0);

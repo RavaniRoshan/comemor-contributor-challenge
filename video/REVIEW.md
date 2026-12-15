@@ -1,23 +1,18 @@
 # REVIEW - CoMemor demo film
 
-## What was checked
+## v2 (final)
 
-- `npx hyperframes check` - 0 errors. Contrast 28/28 text checks pass WCAG AA; layout 0 issues across 10 samples; motion 0 errors.
-- Snapshots at 1, 3.4, 6, 8.9, 11.5, 14.6, 18, 19.6, 24 and 25.75 s, read as contact sheets.
+- `npx hyperframes check`: 0 errors. Contrast 28/28 WCAG AA, layout 0 issues, motion 0 errors.
+- Frames reviewed as contact sheets at 1.5, 5, 9, 14.8, 19.6, 25.5, 30.5 s.
+- Rendered MP4 probed: 1920x1080, 30 fps, 32.0 s, H.264 + AAC, 4.2 MB; audio mean -16.6 dB, peak -1.7 dB.
+- Fixed after looking: missing asset reference (404), empty frame 0, sub-28 px labels, short caption holds, closing URL hold, and the music level (first render peaked at -16.8 dB, raised by +6 dB on the clip).
 
 ## Open warnings and the call on each
 
-- `nested_structure_needs_subcomposition` (x5) and `timeline_track_too_dense`: the five scenes live in one `index.html` with one root timeline. Accepted for this 26 s cut to keep the render deterministic under a same-day deadline; the scenes are separate `<section class="clip">` blocks with stable ids, so splitting into `compositions/` later is mechanical.
-- `film_silent`: no TTS or music-generation tooling is available in this environment (the doctor reports Kokoro, MusicGen and whisper as unavailable), and no cleared music library is installed. The film is captions-led by design; adding a bed later needs only an `<audio>` clip on its own lane.
-
-## Things fixed after looking
-
-- Missing dashboard asset reference (404) - asset filenames were normalized to what the composition references.
-- Frame 0 was empty - the terminal is now on screen at 0 s and only its lines cascade in.
-- Terminal and end-card text raised to the 28 px floor.
-- Captions and the closing URL re-timed to clear the read-time floor.
+- `nested_structure_needs_subcomposition` (x7) and `timeline_track_too_dense`: the seven scenes live in one `index.html` with one root timeline. Accepted to keep the render deterministic under a same-day deadline; each scene is a separate `<section class="clip">` with stable ids, so splitting into `compositions/` later is mechanical.
+- `duplicate_media_discovery_risk`: the CoMemor mark appears in two scenes from the same file. Both are styled differently and carry distinct ids; the render shows both correctly.
 
 ## Known limits
 
-- The dashboard screenshot is a real capture of the Memory Console on the demo workspace; the terminal panels are HTML typeset from the real session output, not a screen recording.
-- No voiceover: the environment cannot synthesize speech offline.
+- The Memory Console screens are real captures; the terminal panels are HTML typeset from the real session output, not a screen recording.
+- No voiceover: this environment cannot synthesize speech offline. The music bed is CC0 and the only audio track.

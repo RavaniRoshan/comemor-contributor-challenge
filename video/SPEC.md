@@ -1,36 +1,31 @@
-# SPEC - CoMemor demo film
+# SPEC - CoMemor demo film (v2)
 
 GOAL: the viewer gets that CoMemor turns a repeated error into an instantly recalled fix, and trusts it because it shows its real numbers.
 
-OUTPUT: HyperFrames, 1920 x 1080, 30 fps, 26 s (780 frames), silent (no TTS/music tooling in this environment).
+OUTPUT: HyperFrames, 1920 x 1080, 30 fps, 32 s (960 frames), with a CC0 ambient music bed.
 
-TIME: 26 s. No music. Captions carry the narration; each caption holds at least 2 s.
+TIME: 32 s. Music: "Space Ambience" (FreePD.com, CC0 1.0, via the SoundSafari/CC0-1.0-Music archive), first 34 s trimmed to 32 s with 1.5 s fade-in and 3 s fade-out, clip gain +6 dB (rendered mean -16.6 dB, peak -1.7 dB).
 
 LOOK:
-- ground #070d18 (the Memory Console's own dark), panel #0b1220, hairline #1e293b.
-- ink #e5e7eb, muted #94a3b8, one accent #3b82f6 (fingerprint + one word per shot), success #22c55e (verified / exact match), danger #ef4444 (the error / quarantine) - status colours stay meaningful.
-- display Inter 800, 96 px, tracking -0.02em; subhead Inter 500, 40 px; caption Inter 500, 34 px, muted; terminal JetBrains Mono 27 px / 1.6.
-- medium: the product's real UI (dashboard screenshots) plus a terminal panel drawn from the product's own palette; no invented product UI.
-- depth: flat UI; panel shadow 0 24px 60px rgba(0,0,0,0.35); no grain, no vignette (screens must stay legible).
+- ground #070d18 (the Memory Console's own dark) with an 80 px technical grid at 6% opacity and an elliptical vignette; panel #0b1220, hairline #1e293b.
+- ink #e5e7eb, muted #94a3b8, accent #3b82f6, success #22c55e, danger #ef4444, warn #f59e0b - status colours stay meaningful.
+- display Inter 800, 52-58 px titles, tracking -0.01em; subhead Inter 500 40 px; caption Inter 500 34 px muted; terminal and metadata JetBrains Mono 28-30 px.
+- medium: the product's real UI (Memory Console captures) plus terminal panels typeset from the real session output; no invented product UI.
+- depth: flat UI, panel shadow 0 24px 60px rgba(0,0,0,0.38).
 
-OBJECTS:
-- terminal window: title bar with the mono label `node calc.js`, dark body, real error text.
-- the recorded fix line: `record_failure -> rec_6c2c14839ac2` in success green.
-- exact-match card: `exact match`, the real fingerprint `sha256:6451cfbc...f328d`, `similarity 1.00`.
-- the Memory Console screenshot (records screen, 2 of 2 loaded, verified 20.6%, quarantined 1).
-- the CoMemor mark (brand file assets/logo-dark.png) and the command `npx comemor`.
+OBJECTS: the terminal window (mono title bar, real error text), the session tags (session 1-3), the patch (- / + lines), the record line, the exact-match card with the real fingerprint, the Memory Console screens (security, overview), the CoMemor mark, and the command `npx comemor`.
 
-MOTION:
-- enter: power4.out, 14 frames. move: power2.inOut, 12 frames. exit: power2.in, 10 frames. stagger: 4 frames.
-- one hero move per shot: S1 the terminal lines cascade; S2 the patch lines stamp in; S3 the fingerprint underline draws; S4 the screenshot settles 1.06 -> 1.0; S5 the mark lands.
+MOTION: stage entrances x 40 -> 0 with power4.out, 0.35 s; stacked lines stamp in x -12 -> 0; the match card scales 0.97 -> 1; the fingerprint underline scaleX 0 -> 1 on power2.inOut; the payoff screenshot pushes 1.05 -> 1 over 3.4 s. One hero move per scene.
 
 SHOTS:
-- 0.0-4.6 s: terminal, real TypeError appears line by line (red last line). Caption at 2.8 s: "Same error. Third session in a row."
-- 4.6-10.0 s: `find_fix` -> `"matches": []`; the patch (- red, + green); `record_failure -> rec_6c2c14839ac2`. Caption at 8.2 s: "Fix it once. Record what worked."
-- 10.0-16.0 s: the error again, `find_fix`, then the exact-match card with the fingerprint underline drawing. Caption at 13.4 s: "It comes back. Memory hands it back."
-- 16.0-21.4 s: the real Memory Console records screen, 1280 px wide, settling; Caption at 18.2 s: "Verified, quarantined, audited - honestly."
-- 21.4-26.0 s: end card - mark lands, `npx comemor`, "Fail once. Fix once. Remember forever.", `github.com/CoMemor/CoMemor`, held 2 s.
+- 0.0-3.6 s: the same TypeError in three sessions, tagged. Caption at 1.6 s: "Same error. Third session."
+- 3.6-7.0 s: reveal - mark, accent rule, "Engineering memory for AI coding agents", "local-first / deterministic / zero telemetry".
+- 7.0-12.0 s: `find_fix` -> no matches; the patch stamps in; `record_failure -> rec_6c2c14839ac2`. Caption: "Fix once. Record what worked."
+- 12.0-17.6 s: the error returns; `find_fix`; exact-match card, fingerprint underline, `similarity 1.00`. Caption: "Same error. The fix comes back."
+- 17.6-22.6 s: the Security screen with three real numbers - 1 quarantined, 1 proposal queued, 0 commands executed. Caption: "Quarantined, audited, never executed."
+- 22.6-27.6 s: the Overview screen, slow push. Caption: "The repo's memory, inspectable."
+- 27.6-32.0 s: end card - mark, `npx comemor`, "Fail once. Fix once. Remember forever.", the repo URL, held 2 s.
 
-BANNED: dark void with small floating elements; glow / neon / particles; purple or blue mesh gradients; three cards in a row; title over a dimmed screenshot; the logo docked in a corner; everything fading and sliding up.
+BANNED: dark void with small floating elements; glow / neon / particles; purple or blue mesh gradients; three cards in a row as the whole film; title over a dimmed screenshot; the logo docked in a corner; everything fading and sliding up.
 
-QA: frame at 1 s (error legible), 6 s (patch readable), 11.5 s (exact match + fingerprint), 18 s (dashboard legible at 1080p), 24 s (end card lockup), 26 s (nothing clipped).
+QA: frames at 1.5, 5, 9, 14.8, 19.6, 25.5 and 30.5 s, reviewed as a contact sheet; MP4 probed after render (1920x1080, 30 fps, 32.0 s, AAC audio, mean -16.6 dB, peak -1.7 dB).
