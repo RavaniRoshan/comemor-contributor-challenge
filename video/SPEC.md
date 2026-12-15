@@ -4,7 +4,7 @@ GOAL: the viewer gets that CoMemor turns a repeated error into an instantly reca
 
 OUTPUT: HyperFrames, 1920 x 1080, 30 fps, 32 s (960 frames), with a CC0 ambient music bed.
 
-TIME: 32 s. Music: "Space Ambience" (FreePD.com, CC0 1.0, via the SoundSafari/CC0-1.0-Music archive), first 34 s trimmed to 32 s with 1.5 s fade-in and 3 s fade-out, clip gain +6 dB (rendered mean -16.6 dB, peak -1.7 dB).
+TIME: 32 s. Sound: a dry SFX palette (click on cuts, whoosh into the reveal, tonal hit on the rule) plus the music bed:  "Space Ambience" (FreePD.com, CC0 1.0, via the SoundSafari/CC0-1.0-Music archive), first 34 s trimmed to 32 s with 1.5 s fade-in and 3 s fade-out, clip gain +6 dB (rendered mean -16.6 dB, peak -1.7 dB).
 
 LOOK:
 - ground #070d18 (the Memory Console's own dark) with an 80 px technical grid at 6% opacity and an elliptical vignette; panel #0b1220, hairline #1e293b.

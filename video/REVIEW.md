@@ -1,6 +1,11 @@
 # REVIEW - CoMemor demo film
 
-## v2 (final)
+## v3 (final)
+
+- Applied the distilled recipe from `REFERENCES.md`: the hook (first error + session tag) is on screen at frame 0; a dry SFX palette (interface click on each cut, a whoosh into the reveal, a tonal hit as the rule draws) sits under the CC0 bed; loudness re-measured at -16.6 dB mean / -1.7 dB peak, no clipping.
+- `npx hyperframes check`: 0 errors after the change.
+
+## v2
 
 - `npx hyperframes check`: 0 errors. Contrast 28/28 WCAG AA, layout 0 issues, motion 0 errors.
 - Frames reviewed as contact sheets at 1.5, 5, 9, 14.8, 19.6, 25.5, 30.5 s.

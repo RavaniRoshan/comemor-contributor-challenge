@@ -467,6 +467,13 @@
         </div>
       </section>
 
+      <audio id="sfx-whoosh" src="assets/whoosh.wav" data-start="3.55" data-volume="0.35"></audio>
+      <audio id="sfx-hit" src="assets/hit.wav" data-start="4.32" data-volume="0.4"></audio>
+      <audio id="sfx-click1" src="assets/click.wav" data-start="7" data-volume="0.3"></audio>
+      <audio id="sfx-click2" src="assets/click.wav" data-start="12" data-volume="0.3"></audio>
+      <audio id="sfx-click3" src="assets/click.wav" data-start="17.6" data-volume="0.3"></audio>
+      <audio id="sfx-click4" src="assets/click.wav" data-start="22.6" data-volume="0.3"></audio>
+      <audio id="sfx-click5" src="assets/click.wav" data-start="27.6" data-volume="0.3"></audio>
       <audio
         id="music"
         src="assets/music-bed.mp3"
@@ -479,9 +486,7 @@
       const tl = gsap.timeline({ paused: true });
 
       // S1 - the same error, three sessions
-      tl.fromTo('#s1-l0', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
-      tl.fromTo('#s1-l1', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 0.2);
-      tl.fromTo('#s1-l2', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 0.7);
+      tl.fromTo('#s1-l2', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 0.6);
       tl.fromTo('#s1-l3', { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22, ease: 'power4.out' }, 1.2);
       tl.fromTo('#s1-cap', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power4.out' }, 1.6);
 
