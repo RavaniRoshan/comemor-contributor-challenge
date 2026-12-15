@@ -50,6 +50,21 @@ npm run check
 # 40 test files, 449 tests passed (main baseline: 447)
 ```
 
+## Ready-to-paste submission proof
+
+The challenge brief asks for three things on Unstop during the submission window:
+
+```text
+GitHub username: RavaniRoshan
+
+PR link:        https://github.com/CoMemor/CoMemor/pull/55
+Issue link:     https://github.com/CoMemor/CoMemor/issues/54
+
+LinkedIn post:  https://www.linkedin.com/feed/update/urn:li:activity:7538552797869428736/
+```
+
+The LinkedIn post tags the CoMemor page and carries `#comemor #comemorcontributor #opensource #mcp`.
+
 ## Timeline
 
 - 15 Dec 2026: issue #54 filed and claimed, PR #55 opened, CLA signed, LinkedIn post published.
