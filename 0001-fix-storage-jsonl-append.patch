@@ -1,0 +1,185 @@
+From 9aaae1b3a80f785ca30b79c808c0bd46a19dc0b3 Mon Sep 17 00:00:00 2001
+From: RavaniRoshan <153442693+RavaniRoshan@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 10:28:44 +0000
+Subject: [PATCH] fix(storage): create JSONL files without truncating
+ concurrent writes
+
+---
+ CHANGELOG.md                          |  1 +
+ src/storage/jsonl.ts                  | 11 +++++----
+ src/storage/verificationEvents.ts     |  5 ++--
+ tests/unit/storage.test.ts            | 34 +++++++++++++++++++++++++--
+ tests/unit/verificationEvents.test.ts | 29 ++++++++++++++++++++++-
+ 5 files changed, 71 insertions(+), 9 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index cf789d7..d8bf3cd 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ## [Unreleased]
+ 
+ ### Fixed
++- **JSONL append data loss during file creation (`src/storage/jsonl.ts`, `src/storage/verificationEvents.ts`):** the record and verification-event logs were pre-created with `fs.writeFileSync(path, '')`, whose default `w` flag truncates. When another process created and appended to the file between the existence check and that write, its record was silently lost. File creation now uses append mode (`flag: 'a'`), which creates the file when absent and never truncates one written concurrently; regression tests cover both logs.
+ - **Lockfile staleness false positives (`src/core/staleness.ts`):** `checkRecordStaleness` previously compared `sha256:`-prefixed hashes from its own `getLockfileHashes` against the raw SHA-256 hex digests persisted by `record_failure` via `buildEnvironmentSnapshot`, and covered a smaller lockfile set (`npm-shrinkwrap.json` and `Pipfile.lock` were omitted). Every record created in a workspace containing a lockfile was therefore permanently flagged stale with a false "lockfile changed" reason. Staleness evaluation now reuses the single canonical `getLockfileHashes` implementation from `src/core/environment.ts` (raw hex, full lockfile set) and compares digests tolerantly so legacy prefixed values still match.
+ 
+ ---
+diff --git a/src/storage/jsonl.ts b/src/storage/jsonl.ts
+index 2f833cc..f43a83a 100644
+--- a/src/storage/jsonl.ts
++++ b/src/storage/jsonl.ts
+@@ -42,7 +42,9 @@ export async function appendLockedJsonl(filePath: string, data: unknown): Promis
+     fs.mkdirSync(dir, { recursive: true });
+   }
+   if (!fs.existsSync(resolved)) {
+-    fs.writeFileSync(resolved, '', { encoding: 'utf8' });
++    // flag 'a' creates the file if absent but never truncates one created by
++    // another process between the check above and this write.
++    fs.writeFileSync(resolved, '', { encoding: 'utf8', flag: 'a' });
+   }
+ 
+   const line = (typeof data === 'string' ? data : JSON.stringify(data)) + '\n';
+@@ -81,7 +83,7 @@ export function appendLockedJsonlSync(filePath: string, data: unknown): void {
+     fs.mkdirSync(dir, { recursive: true });
+   }
+   if (!fs.existsSync(resolved)) {
+-    fs.writeFileSync(resolved, '', { encoding: 'utf8' });
++    fs.writeFileSync(resolved, '', { encoding: 'utf8', flag: 'a' });
+   }
+ 
+   const line = (typeof data === 'string' ? data : JSON.stringify(data)) + '\n';
+@@ -106,9 +108,10 @@ export class JsonlStorage {
+     if (!fs.existsSync(dir)) {
+       fs.mkdirSync(dir, { recursive: true });
+     }
+-    // Ensure the file exists so proper-lockfile can lock it
++    // Ensure the file exists so proper-lockfile can lock it. Append mode never
++    // truncates a file another process may have created and written meanwhile.
+     if (!fs.existsSync(this.filePath)) {
+-      fs.writeFileSync(this.filePath, '', { encoding: 'utf8' });
++      fs.writeFileSync(this.filePath, '', { encoding: 'utf8', flag: 'a' });
+     }
+   }
+ 
+diff --git a/src/storage/verificationEvents.ts b/src/storage/verificationEvents.ts
+index f81353e..b1298e6 100644
+--- a/src/storage/verificationEvents.ts
++++ b/src/storage/verificationEvents.ts
+@@ -48,9 +48,10 @@ export class VerificationEventStore {
+     if (!fs.existsSync(dir)) {
+       fs.mkdirSync(dir, { recursive: true });
+     }
+-    // Ensure the file exists so proper-lockfile can lock it
++    // Ensure the file exists so proper-lockfile can lock it. Append mode never
++    // truncates a file another process may have created and written meanwhile.
+     if (!fs.existsSync(this.eventsPath)) {
+-      fs.writeFileSync(this.eventsPath, '', { encoding: 'utf8' });
++      fs.writeFileSync(this.eventsPath, '', { encoding: 'utf8', flag: 'a' });
+     }
+   }
+ 
+diff --git a/tests/unit/storage.test.ts b/tests/unit/storage.test.ts
+index 0468432..4af595f 100644
+--- a/tests/unit/storage.test.ts
++++ b/tests/unit/storage.test.ts
+@@ -2,11 +2,11 @@
+ //
+ // SPDX-License-Identifier: GPL-3.0-only
+ 
+-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
++import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import os from 'node:os';
+-import { JsonlStorage } from '../../src/storage/jsonl.js';
++import { JsonlStorage, appendLockedJsonl } from '../../src/storage/jsonl.js';
+ import { SqliteIndex } from '../../src/storage/index.js';
+ import type { MemoryRecord } from '../../src/types.js';
+ 
+@@ -129,6 +129,36 @@ describe('Storage and Indexing', () => {
+     }
+   });
+ 
++  it('does not truncate an existing JSONL file when the pre-creation check races another writer', async () => {
++    const first: MemoryRecord = { ...mockRecord, id: 'rec_first' };
++    fs.writeFileSync(jsonlPath, JSON.stringify(first) + '\n', 'utf8');
++
++    // Exact interleaving: another process created and appended to the file
++    // after this caller's existence check had already observed it as absent.
++    const originalExistsSync = fs.existsSync;
++    let firstFileCheck = true;
++    const spy = vi.spyOn(fs, 'existsSync').mockImplementation((target) => {
++      if (String(target) === jsonlPath && firstFileCheck) {
++        firstFileCheck = false;
++        return false;
++      }
++      return originalExistsSync(target);
++    });
++
++    try {
++      const second: MemoryRecord = { ...mockRecord, id: 'rec_second' };
++      await appendLockedJsonl(jsonlPath, second);
++    } finally {
++      spy.mockRestore();
++    }
++
++    const lines = fs.readFileSync(jsonlPath, 'utf8').trim().split('\n');
++    expect(lines.map((line) => (JSON.parse(line) as { id: string }).id)).toEqual([
++      'rec_first',
++      'rec_second',
++    ]);
++  });
++
+   it('handles concurrent writers without data loss or corruption (Windows/POSIX)', async () => {
+     const jsonl = new JsonlStorage(jsonlPath);
+     const writeCount = 25;
+diff --git a/tests/unit/verificationEvents.test.ts b/tests/unit/verificationEvents.test.ts
+index 9966d32..179a189 100644
+--- a/tests/unit/verificationEvents.test.ts
++++ b/tests/unit/verificationEvents.test.ts
+@@ -20,7 +20,7 @@
+  * 12. Wilson is null with zero events
+  */
+ 
+-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
++import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import os from 'node:os';
+@@ -62,6 +62,33 @@ describe('VerificationEventStore — unit', () => {
+     expect(summary).toBeNull();
+   });
+ 
++  it('does not truncate an existing event log when the file appears during construction', () => {
++    const existing = makeEvent({}, 1);
++    fs.writeFileSync(eventsPath, JSON.stringify(existing) + '\n', 'utf8');
++
++    // Another process created and wrote the log after this constructor's
++    // existence check had already observed it as absent.
++    const originalExistsSync = fs.existsSync;
++    let firstCheck = true;
++    const spy = vi.spyOn(fs, 'existsSync').mockImplementation((target) => {
++      if (String(target) === eventsPath && firstCheck) {
++        firstCheck = false;
++        return false;
++      }
++      return originalExistsSync(target);
++    });
++
++    try {
++      new VerificationEventStore(eventsPath);
++    } finally {
++      spy.mockRestore();
++    }
++
++    const lines = fs.readFileSync(eventsPath, 'utf8').trim().split('\n');
++    expect(lines).toHaveLength(1);
++    expect((JSON.parse(lines[0]!) as VerificationEvent).eventId).toBe('evt-1');
++  });
++
+   // ---- Test 12 (early) -------------------------------------------------------
+   it('12. Wilson is null with zero events', () => {
+     const result = calculateWilsonScoreLowerBound(0, 0);
+-- 
+2.43.0
+
