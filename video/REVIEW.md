@@ -1,6 +1,11 @@
 # REVIEW - CoMemor demo film
 
-## v3 (final)
+## v4 (final)
+
+- Reverse-engineered the official Claude Fable 5.2 launch film frame by frame (see `REVERSE-ENGINEERING.md`) and applied: a recurring underlined motif in every caption, a 7% deterministic film-grain layer, and a two-beat payoff (2.8 s + 2.2 s) for a faster edit rhythm.
+- `npx hyperframes check`: 0 errors; MP4 probed at 32.0 s, 1920x1080, 30 fps, AAC audio at -16.6 dB mean / -1.7 dB peak.
+
+## v3
 
 - Applied the distilled recipe from `REFERENCES.md`: the hook (first error + session tag) is on screen at frame 0; a dry SFX palette (interface click on each cut, a whoosh into the reveal, a tonal hit as the rule draws) sits under the CC0 bed; loudness re-measured at -16.6 dB mean / -1.7 dB peak, no clipping.
 - `npx hyperframes check`: 0 errors after the change.
